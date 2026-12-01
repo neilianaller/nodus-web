@@ -3,7 +3,7 @@
   "platforms": {
     "android": {
       "version": "0.1.0",
-      "build": 1,
+      "build": 2,
       "downloadUrl": "https://play.google.com/store/apps/details?id=dev.neilian.nodus",
       "releaseNotes": "Android build update with Play Store release."
     },
