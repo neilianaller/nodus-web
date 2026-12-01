@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Nodus</title>
+  <meta name="description" content="Privacy policy for Nodus." />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #262626;
+      --text: #fafafa;
+      --muted: #a3a3a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+    }
+
+    .nav {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav a:not(.brand) {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .nav a:not(.brand):hover {
+      color: var(--text);
+    }
+
+    main {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    section {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="/">Nodus</a>
+      <a href="/">Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 1, 2026</p>
+
+    <section>
+      <h2>1. Local-First Vault Data</h2>
+      <p>
+        Nodus stores your vault data—including passwords, notes, and to-dos—locally on your
+        device. Your master password is used to derive keys and protect your vault; Nodus does not
+        operate a cloud database that collects or stores your vault contents.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Peer-to-Peer Sync</h2>
+      <p>
+        When you use local peer-to-peer sync between your devices, sync traffic travels directly
+        between the paired devices on your network rather than being uploaded to a Nodus cloud
+        server.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Update Checks &amp; External Links</h2>
+      <p>
+        When you check for updates, Nodus fetches <code>https://nodus.neilian.dev/version.json</code>
+        to compare build numbers and display available version information. Opening external links
+        such as the app store, release pages, or your email client is handled by your operating
+        system and those destination services.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Contact</h2>
+      <p>
+        For questions or support regarding Nodus, contact
+        <a href="mailto:nodus@neilian.dev">nodus@neilian.dev</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Nodus · nodus.neilian.dev</span>
+      <a href="/">Back to Home</a>
+    </div>
+  </footer>
+</body>
+</html>

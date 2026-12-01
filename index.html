@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodus — Local-First Encrypted Vault & P2P Sync</title>
+  <meta
+    name="description"
+    content="Nodus is a local-first, minimalist encrypted vault for passwords, notes, and to-dos with peer-to-peer sync."
+  />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #262626;
+      --text: #fafafa;
+      --muted: #a3a3a3;
+      --accent: #ffffff;
+      --accent-text: #0a0a0a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+    }
+
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 64px 24px;
+      flex: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      opacity: 0.88;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .releases {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .releases h2 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .releases .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .platform-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .platform-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+
+    .platform-name {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .platform-ver {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .platform-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: underline;
+    }
+
+    .platform-link:hover {
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="/">Nodus</a>
+      <div class="nav-links">
+        <a href="/#features">Features</a>
+        <a href="/#releases">Builds</a>
+        <a href="/privacy">Privacy</a>
+        <a href="mailto:nodus@neilian.dev">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Your vault stays local. Sync stays direct.</h1>
+      <p>
+        Nodus is a minimalist, local-first vault for passwords, notes, and to-dos—built for
+        fast offline access and direct peer-to-peer sync without mandatory cloud lock-in.
+      </p>
+      <div class="actions">
+        <a
+          class="btn btn-primary"
+          href="https://play.google.com/store/apps/details?id=dev.neilian.nodus"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get on Google Play
+        </a>
+        <a class="btn btn-secondary" href="/#releases">View Platform Builds</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <article class="card">
+        <h2>Local-First Storage</h2>
+        <p>Passwords, notes, and to-dos are stored locally and protected by your master password.</p>
+      </article>
+      <article class="card">
+        <h2>Local P2P Sync</h2>
+        <p>Sync encrypted changes directly between your devices without routing your vault through third-party servers.</p>
+      </article>
+      <article class="card">
+        <h2>Minimalist &amp; Fast</h2>
+        <p>Clean high-contrast interface designed for quick unlocks, search, and low-friction daily use.</p>
+      </article>
+    </section>
+
+    <section id="releases" class="releases">
+      <h2>Latest Platform Versions</h2>
+      <p class="sub" id="release-notes">Loading current release info...</p>
+      <div class="platform-list" id="platform-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Nodus · nodus.neilian.dev</span>
+      <div class="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/version.json">version.json</a>
+        <a href="mailto:nodus@neilian.dev">nodus@neilian.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const labels = {
+      android: "Android",
+      ios: "iOS",
+      macos: "macOS",
+      windows: "Windows",
+      web: "Web"
+    };
+
+    fetch("/version.json", { cache: "no-store" })
+      .then((res) => res.ok ? res.json() : null)
+      .then((data) => {
+        if (!data || !data.platforms) return;
+        const notesEl = document.getElementById("release-notes");
+        if (data.releaseNotes) {
+          notesEl.textContent = data.releaseNotes;
+        } else {
+          notesEl.textContent = "Independent build numbers per platform.";
+        }
+
+        const listEl = document.getElementById("platform-list");
+        listEl.innerHTML = "";
+
+        Object.entries(labels).forEach(([key, label]) => {
+          const info = data.platforms[key];
+          if (!info) return;
+
+          const item = document.createElement("div");
+          item.className = "platform-item";
+
+          const verText = info.version ? `v${info.version}` : `Build ${info.build ?? ""}`;
+          const linkHtml = info.downloadUrl
+            ? `<a class="platform-link" href="${info.downloadUrl}" target="_blank" rel="noopener noreferrer">Download / Open</a>`
+            : "";
+
+          item.innerHTML = `
+            <div class="platform-name">${label}</div>
+            <div class="platform-ver">${verText}</div>
+            ${linkHtml}
+          `;
+          listEl.appendChild(item);
+        });
+      })
+      .catch(() => {
+        document.getElementById("release-notes").textContent =
+          "Check /version.json for per-platform build metadata.";
+      });
+  </script>
+</body>
+</html>
