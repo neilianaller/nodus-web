@@ -9,6 +9,8 @@
     content="Nodus is a local-first, minimalist encrypted vault for passwords, notes, and to-dos with peer-to-peer sync."
   />
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
     :root {
       --bg: #0a0a0a;
       --surface: #141414;
@@ -26,7 +28,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Quicksand";
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -208,48 +210,33 @@
       color: var(--text);
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 20px 24px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+   footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 24px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+  }
 
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+  }
 
-    .footer-links {
-      display: flex;
-      gap: 18px;
-    }
-
-    .footer-links a:hover {
-      color: var(--text);
-    }
+  .footer-links a:hover {
+    color: var(--text);
+  }
   </style>
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <a class="brand" href="/">Nodus</a>
-      <div class="nav-links">
-        <a href="/#features">Features</a>
-        <a href="/#releases">Builds</a>
-        <a href="/privacy">Privacy</a>
-        <a href="mailto:nodus@neilian.dev">Contact</a>
-      </div>
-    </nav>
-  </header>
-
   <main>
     <section class="hero">
-      <h1>Your vault stays local. Sync stays direct.</h1>
+        <h1>Nodus</h1>
+      <h2>Your vault stays local. Sync stays direct.</h2>
       <p>
         Nodus is a minimalist, local-first vault for passwords, notes, and to-dos—built for
         fast offline access and direct peer-to-peer sync without mandatory cloud lock-in.
@@ -289,14 +276,10 @@
     </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <span>© <span id="year"></span> Nodus · nodus.neilian.dev</span>
-      <div class="footer-links">
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/version.json">version.json</a>
-        <a href="mailto:nodus@neilian.dev">nodus@neilian.dev</a>
-      </div>
+ <footer>
+    <div class="footer-links">
+      <a href="/privacy">Privacy Policy</a>
+      <a href="mailto:nodus@neilian.dev">nodus@neilian.dev</a>
     </div>
   </footer>
 
