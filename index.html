@@ -231,7 +231,19 @@
     color: var(--text);
   }
 
-  .platform-header {
+.platform-item--clickable {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.platform-item--clickable:hover {
+  transform: translateY(-2px);
+}
+
+.platform-header {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -328,8 +340,18 @@
         const info = data.platforms[key];
         if (!info) return;
 
-        const item = document.createElement("div");
-        item.className = "platform-item";
+        const hasUrl = Boolean(info.downloadUrl);
+        const item = document.createElement(hasUrl ? "a" : "div");
+        item.className = hasUrl
+          ? "platform-item platform-item--clickable"
+          : "platform-item";
+
+        if (hasUrl) {
+          item.href = info.downloadUrl;
+          item.target = "_blank";
+          item.rel = "noopener noreferrer";
+          item.setAttribute("aria-label", `Download Nodus for ${label}`);
+        }
 
         const verText = info.version ? `v${info.version}` : `Build ${info.build ?? ""}`;
         const iconHtml = icons[key] ?? "";
