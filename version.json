@@ -2,32 +2,32 @@
   "releaseNotes": "Local-first encrypted vault updates and local P2P sync refinements.",
   "platforms": {
     "android": {
-      "version": "1.0.2",
-      "build": 3,
+      "version": "0.1.0",
+      "build": 1,
       "downloadUrl": "https://play.google.com/store/apps/details?id=dev.neilian.nodus",
       "releaseNotes": "Android build update with Play Store release."
     },
     "ios": {
-      "version": "1.0.1",
-      "build": 2,
+      "version": "0.0.0",
+      "build": 0,
       "downloadUrl": "https://nodus.neilian.dev/downloads/ios",
       "releaseNotes": "iOS build update."
     },
     "macos": {
-      "version": "1.0.1",
-      "build": 2,
+      "version": "0.0.0",
+      "build": 0,
       "downloadUrl": "https://nodus.neilian.dev/downloads/nodus-macos.dmg",
       "releaseNotes": "macOS build update."
     },
     "windows": {
-      "version": "1.0.3",
-      "build": 4,
+      "version": "0.0.0",
+      "build": 0,
       "downloadUrl": "https://nodus.neilian.dev/downloads/nodus-windows-setup.exe",
       "releaseNotes": "Windows build update."
     },
     "web": {
-      "version": "1.0.0",
-      "build": 1,
+      "version": "0.0.0",
+      "build": 0,
       "downloadUrl": "https://nodus.neilian.dev/",
       "releaseNotes": "Web build update."
     }
