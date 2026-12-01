@@ -24,12 +24,6 @@
       "build": 1,
       "downloadUrl": "https://github.com/neilianaller/nodus-web/releases/tag/v0.1.0",
       "releaseNotes": "Windows build update."
-    },
-    "web": {
-      "version": "0.0.0",
-      "build": 0,
-      "downloadUrl": "https://nodus.neilian.dev/",
-      "releaseNotes": "Web build update."
     }
   }
 }
