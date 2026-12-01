@@ -1,0 +1,18 @@
+{
+  "title": "How Nodus Works",
+  "description": "Local-first storage with direct peer-to-peer sync across your devices.",
+  "steps": [
+    {
+      "heading": "1. Master Password & Local Vault",
+      "body": "Your items are encrypted locally on your device using keys derived from your master password."
+    },
+    {
+      "heading": "2. Offline First",
+      "body": "Read, create, and edit passwords, notes, and to-dos anytime without needing a cloud account."
+    },
+    {
+      "heading": "3. Local P2P Sync",
+      "body": "Pair your Android and Windows devices to sync encrypted updates directly over your local network."
+    }
+  ]
+}

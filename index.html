@@ -270,7 +270,7 @@
     </section>
 
     <section id="releases" class="releases">
-      <h2>Latest Platform Versions</h2>
+      <h2>Download</h2>
       <p class="sub" id="release-notes">Loading current release info...</p>
       <div class="platform-list" id="platform-list"></div>
     </section>
@@ -316,7 +316,7 @@
 
           const verText = info.version ? `v${info.version}` : `Build ${info.build ?? ""}`;
           const linkHtml = info.downloadUrl
-            ? `<a class="platform-link" href="${info.downloadUrl}" target="_blank" rel="noopener noreferrer">Download / Open</a>`
+            ? `<a class="platform-link" href="${info.downloadUrl}" target="_blank" rel="noopener noreferrer">Download</a>`
             : "";
 
           item.innerHTML = `
