@@ -8,15 +8,15 @@
       "releaseNotes": "Android build update with Play Store release."
     },
     "ios": {
-      "version": "In Development",
+      "version": "",
       "build": 0,
-      "downloadUrl": "#",
+      "downloadUrl": "",
       "releaseNotes": "iOS build update."
     },
     "macos": {
-      "version": "In Development",
+      "version": "",
       "build": 0,
-      "downloadUrl": "#",
+      "downloadUrl": "",
       "releaseNotes": "macOS build update."
     },
     "windows": {

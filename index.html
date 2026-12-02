@@ -260,7 +260,7 @@
         <h1>Nodus</h1>
       <h2>Your vault stays local. Sync stays direct.</h2>
       <p>
-        Nodus is a minimalist, local-first vault for passwords, notes, and to-dos—built for
+        Nodus is a local-first vault for passwords, notes, and to-dos—built for
         fast offline access and direct peer-to-peer sync without mandatory cloud lock-in.
       </p>
       <div class="actions">
@@ -278,16 +278,16 @@
 
     <section id="features" class="grid">
       <article class="card">
-        <h2>Local-First Storage</h2>
-        <p>Passwords, notes, and to-dos are stored locally and protected by your master password.</p>
+        <h2>Master Password & Local Vault</h2>
+        <p>Your items are encrypted locally on your device using keys derived from your master password. Use the same master password across all devices that sync the same vault so each device can derive keys for your items.</p>
+      </article>
+      <article class="card">
+        <h2>Offline First</h2>
+        <p>Read, create, and edit passwords, notes, and to-dos anytime without needing a cloud account. Changes save locally right away and queue automatically for sync.</p>
       </article>
       <article class="card">
         <h2>Local P2P Sync</h2>
-        <p>Sync encrypted changes directly between your devices without routing your vault through third-party servers.</p>
-      </article>
-      <article class="card">
-        <h2>Minimalist &amp; Fast</h2>
-        <p>Clean high-contrast interface designed for quick unlocks, search, and low-friction daily use.</p>
+        <p>Keep your Android and Windows devices on the same local network to sync encrypted updates directly without wiping existing items or needing a cloud server.</p>
       </article>
     </section>
 
@@ -353,7 +353,7 @@
           item.setAttribute("aria-label", `Download Nodus for ${label}`);
         }
 
-        const verText = info.version ? `v${info.version}` : `Build ${info.build ?? ""}`;
+        const verText = info.version ? `v${info.version}` : `In Development`;
         const iconHtml = icons[key] ?? "";
 
         item.innerHTML = `
